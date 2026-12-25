@@ -1,0 +1,19 @@
+{
+    "project_name": "Food Delivery App",
+    "description": "We are building a food delivery app for 10,000 users per month. \nBudget: ₹50,000 per month. \nTech stack: Node.js backend, PostgreSQL database, object storage for images, monitoring, and \nbasic analytics. \nNon-functional requirements: scalability, cost efficiency, uptime monitoring.",
+    "budget_inr_per_month": 50000.0,
+    "tech_stack": {
+        "frontend": null,
+        "backend": "Node.js",
+        "database": "PostgreSQL",
+        "storage": "object storage",
+        "monitoring": "monitoring",
+        "analytics": "basic analytics",
+        "hosting": null
+    },
+    "non_functional_requirements": [
+        "scalability",
+        "cost efficiency",
+        "uptime monitoring"
+    ]
+}

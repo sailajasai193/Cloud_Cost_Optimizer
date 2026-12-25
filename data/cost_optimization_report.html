@@ -1,0 +1,718 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
+
+        <title>Cloud Cost Optimization Report</title>
+
+        <style>
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f6fb;
+                color: #263238;
+                margin: 0;
+                padding: 30px;
+                line-height: 1.6;
+            }
+
+            .container {
+                max-width: 1100px;
+                margin: auto;
+            }
+
+            .header {
+                background: #243b75;
+                color: white;
+                padding: 35px;
+                border-radius: 12px;
+                margin-bottom: 25px;
+            }
+
+            .header h1 {
+                margin: 0;
+                font-size: 30px;
+            }
+
+            .header p {
+                margin-bottom: 0;
+                color: #dce5ff;
+            }
+
+            .section {
+                background: white;
+                padding: 25px;
+                border-radius: 12px;
+                margin-bottom: 25px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            }
+
+            .section h2 {
+                color: #243b75;
+                margin-top: 0;
+                border-bottom: 2px solid #edf0f7;
+                padding-bottom: 10px;
+            }
+
+            .summary-grid {
+                display: grid;
+                grid-template-columns:
+                    repeat(auto-fit, minmax(200px, 1fr));
+                gap: 18px;
+            }
+
+            .summary-card {
+                background: #f4f6fb;
+                padding: 20px;
+                border-radius: 10px;
+                border-left: 4px solid #4263a5;
+            }
+
+            .summary-card p {
+                margin: 0;
+                color: #667085;
+                font-size: 14px;
+            }
+
+            .summary-card h3 {
+                margin: 8px 0 0;
+                font-size: 23px;
+                color: #243b75;
+            }
+
+            .status {
+                display: inline-block;
+                padding: 7px 14px;
+                border-radius: 20px;
+                font-weight: bold;
+            }
+
+            .within-budget {
+                background: #d9f5e4;
+                color: #13733b;
+            }
+
+            .over-budget {
+                background: #ffe1e1;
+                color: #b42318;
+            }
+
+            .fully-utilized {
+                background: #fff0cc;
+                color: #8a5700;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 15px;
+            }
+
+            th, td {
+                padding: 13px;
+                text-align: left;
+                border-bottom: 1px solid #e8ebf2;
+            }
+
+            th {
+                background: #edf1fa;
+                color: #243b75;
+            }
+
+            .recommendation-card {
+                border: 1px solid #e1e5ee;
+                border-radius: 10px;
+                padding: 20px;
+                margin-bottom: 18px;
+                background: #fcfcff;
+            }
+
+            .recommendation-card h3 {
+                color: #243b75;
+                margin-top: 0;
+            }
+
+            .recommendation-details {
+                display: grid;
+                grid-template-columns:
+                    repeat(auto-fit, minmax(220px, 1fr));
+                gap: 10px;
+                background: #f4f6fb;
+                padding: 15px;
+                border-radius: 8px;
+                margin: 15px 0;
+            }
+
+            .recommendation-card h4 {
+                color: #243b75;
+            }
+
+            .recommendation-card li {
+                margin-bottom: 6px;
+            }
+
+            .footer {
+                text-align: center;
+                color: #777;
+                padding: 20px;
+                font-size: 13px;
+            }
+
+            @media print {
+                body {
+                    background: white;
+                    padding: 0;
+                }
+
+                .section, .header {
+                    box-shadow: none;
+                    break-inside: avoid;
+                }
+
+                .recommendation-card {
+                    break-inside: avoid;
+                }
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>Cloud Cost Optimization Report</h1>
+
+            <p>Project: Food Delivery App</p>
+
+            <p>Billing Month: 2026-12</p>
+
+            <p>Cloud Provider: AWS</p>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Executive Summary</h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <p>Total Cloud Cost</p>
+                    <h3>₹41,427.40</h3>
+                </div>
+
+                <div class="summary-card">
+                    <p>Monthly Budget</p>
+                    <h3>₹50,000.00</h3>
+                </div>
+
+                <div class="summary-card">
+                    <p>Remaining Budget</p>
+                    <h3>₹8,572.60</h3>
+                </div>
+
+                <div class="summary-card">
+                    <p>Budget Utilization</p>
+                    <h3>82.85%</h3>
+                </div>
+
+                <div class="summary-card">
+                    <p>Estimated Monthly Savings</p>
+                    <h3>₹13,350.00</h3>
+                </div>
+
+            </div>
+
+            <p>
+                <strong>Budget Status:</strong>
+                <span class="status within-budget">
+                    Within Budget
+                </span>
+            </p>
+
+            <p>
+                <strong>Highest Cost Service:</strong>
+                Storage
+            </p>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Service-wise Cost Breakdown</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Monthly Cost</th>
+                        <th>Percentage of Total Cost</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    
+        <tr>
+            <td>Compute</td>
+            <td>₹10,728.00</td>
+            <td>25.90%</td>
+        </tr>
+        
+        <tr>
+            <td>Database</td>
+            <td>₹2,592.00</td>
+            <td>6.26%</td>
+        </tr>
+        
+        <tr>
+            <td>Storage</td>
+            <td>₹17,825.00</td>
+            <td>43.03%</td>
+        </tr>
+        
+        <tr>
+            <td>Networking</td>
+            <td>₹82.40</td>
+            <td>0.20%</td>
+        </tr>
+        
+        <tr>
+            <td>Monitoring</td>
+            <td>₹10,200.00</td>
+            <td>24.62%</td>
+        </tr>
+        
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Cost Optimization Recommendations</h2>
+
+            
+        <div class="recommendation-card">
+
+            <h3>1. Right‑size EC2 instances for Node.js backend</h3>
+
+            <p>Analyze instance utilization and switch to smaller instance types or enable autoscaling to match traffic patterns.</p>
+
+            <div class="recommendation-details">
+
+                <span>
+                    <strong>Service:</strong> Compute
+                </span>
+
+                <span>
+                    <strong>Type:</strong> right_sizing
+                </span>
+
+                <span>
+                    <strong>Monthly Savings:</strong>
+                    ₹2,000.00
+                </span>
+
+                <span>
+                    <strong>Effort:</strong> Medium
+                </span>
+
+                <span>
+                    <strong>Risk:</strong> Medium
+                </span>
+
+                <span>
+                    <strong>Providers:</strong> AWS
+                </span>
+
+            </div>
+
+            <h4>Implementation Steps</h4>
+
+            <ol>
+                <li>Collect CPU/memory metrics for current EC2 instances over 30 days.</li><li>Identify under‑utilized instances and calculate target instance types.</li><li>Update Auto Scaling Group launch configuration to new instance types.</li><li>Test new configuration in staging before rolling out to production.</li>
+            </ol>
+
+        </div>
+        
+        <div class="recommendation-card">
+
+            <h3>2. Purchase Reserved Instances for EC2</h3>
+
+            <p>Commit to 1‑year or 3‑year Reserved Instances for steady‑state compute usage to reduce hourly rates.</p>
+
+            <div class="recommendation-details">
+
+                <span>
+                    <strong>Service:</strong> Compute
+                </span>
+
+                <span>
+                    <strong>Type:</strong> reserved_capacity
+                </span>
+
+                <span>
+                    <strong>Monthly Savings:</strong>
+                    ₹1,500.00
+                </span>
+
+                <span>
+                    <strong>Effort:</strong> Low
+                </span>
+
+                <span>
+                    <strong>Risk:</strong> Low
+                </span>
+
+                <span>
+                    <strong>Providers:</strong> AWS
+                </span>
+
+            </div>
+
+            <h4>Implementation Steps</h4>
+
+            <ol>
+                <li>Identify instances with &gt;80% utilization over the past month.</li><li>Select appropriate Reserved Instance types and purchase.</li><li>Monitor usage to ensure coverage and adjust if needed.</li>
+            </ol>
+
+        </div>
+        
+        <div class="recommendation-card">
+
+            <h3>3. Reserve PostgreSQL RDS instances</h3>
+
+            <p>Switch from on‑demand RDS PostgreSQL to 1‑year Reserved Instances to lower database costs.</p>
+
+            <div class="recommendation-details">
+
+                <span>
+                    <strong>Service:</strong> Database
+                </span>
+
+                <span>
+                    <strong>Type:</strong> reserved_capacity
+                </span>
+
+                <span>
+                    <strong>Monthly Savings:</strong>
+                    ₹500.00
+                </span>
+
+                <span>
+                    <strong>Effort:</strong> Low
+                </span>
+
+                <span>
+                    <strong>Risk:</strong> Low
+                </span>
+
+                <span>
+                    <strong>Providers:</strong> AWS
+                </span>
+
+            </div>
+
+            <h4>Implementation Steps</h4>
+
+            <ol>
+                <li>Review current RDS instance class and usage.</li><li>Purchase 1‑year Reserved Instance for the same instance class.</li><li>Verify billing and monitor usage to confirm savings.</li>
+            </ol>
+
+        </div>
+        
+        <div class="recommendation-card">
+
+            <h3>4. Migrate PostgreSQL to self‑hosted EC2 with better sizing</h3>
+
+            <p>Run PostgreSQL on a smaller EC2 instance or use Aurora Serverless to reduce costs while maintaining performance.</p>
+
+            <div class="recommendation-details">
+
+                <span>
+                    <strong>Service:</strong> Database
+                </span>
+
+                <span>
+                    <strong>Type:</strong> open_source
+                </span>
+
+                <span>
+                    <strong>Monthly Savings:</strong>
+                    ₹300.00
+                </span>
+
+                <span>
+                    <strong>Effort:</strong> Medium
+                </span>
+
+                <span>
+                    <strong>Risk:</strong> Medium
+                </span>
+
+                <span>
+                    <strong>Providers:</strong> AWS
+                </span>
+
+            </div>
+
+            <h4>Implementation Steps</h4>
+
+            <ol>
+                <li>Provision a new EC2 instance with a smaller instance type.</li><li>Install and configure PostgreSQL, migrate data from RDS.</li><li>Update application connection strings and test.</li><li>Decommission the old RDS instance after validation.</li>
+            </ol>
+
+        </div>
+        
+        <div class="recommendation-card">
+
+            <h3>5. Implement S3 lifecycle policies to move infrequently accessed images to Glacier</h3>
+
+            <p>Configure lifecycle rules to transition older images to cheaper storage classes, reducing monthly storage spend.</p>
+
+            <div class="recommendation-details">
+
+                <span>
+                    <strong>Service:</strong> Storage
+                </span>
+
+                <span>
+                    <strong>Type:</strong> storage_optimization
+                </span>
+
+                <span>
+                    <strong>Monthly Savings:</strong>
+                    ₹4,000.00
+                </span>
+
+                <span>
+                    <strong>Effort:</strong> Low
+                </span>
+
+                <span>
+                    <strong>Risk:</strong> Low
+                </span>
+
+                <span>
+                    <strong>Providers:</strong> AWS
+                </span>
+
+            </div>
+
+            <h4>Implementation Steps</h4>
+
+            <ol>
+                <li>Identify objects older than 30 days in the S3 bucket.</li><li>Create lifecycle rule to transition them to S3 Glacier.</li><li>Verify rule execution and monitor cost changes.</li>
+            </ol>
+
+        </div>
+        
+        <div class="recommendation-card">
+
+            <h3>6. Deploy MinIO on EC2 for object storage</h3>
+
+            <p>Run MinIO on a small EC2 instance to store images, leveraging open‑source object storage with lower costs.</p>
+
+            <div class="recommendation-details">
+
+                <span>
+                    <strong>Service:</strong> Storage
+                </span>
+
+                <span>
+                    <strong>Type:</strong> open_source
+                </span>
+
+                <span>
+                    <strong>Monthly Savings:</strong>
+                    ₹2,000.00
+                </span>
+
+                <span>
+                    <strong>Effort:</strong> Medium
+                </span>
+
+                <span>
+                    <strong>Risk:</strong> Medium
+                </span>
+
+                <span>
+                    <strong>Providers:</strong> AWS
+                </span>
+
+            </div>
+
+            <h4>Implementation Steps</h4>
+
+            <ol>
+                <li>Provision a t3.small EC2 instance.</li><li>Install MinIO and configure bucket policies.</li><li>Migrate existing images from S3 to MinIO.</li><li>Update application to use MinIO endpoint.</li><li>Monitor performance and cost.</li>
+            </ol>
+
+        </div>
+        
+        <div class="recommendation-card">
+
+            <h3>7. Reduce CloudWatch metrics and logs retention</h3>
+
+            <p>Limit the number of custom metrics and shorten log retention periods to lower CloudWatch costs.</p>
+
+            <div class="recommendation-details">
+
+                <span>
+                    <strong>Service:</strong> Monitoring
+                </span>
+
+                <span>
+                    <strong>Type:</strong> optimization
+                </span>
+
+                <span>
+                    <strong>Monthly Savings:</strong>
+                    ₹2,000.00
+                </span>
+
+                <span>
+                    <strong>Effort:</strong> Low
+                </span>
+
+                <span>
+                    <strong>Risk:</strong> Low
+                </span>
+
+                <span>
+                    <strong>Providers:</strong> AWS
+                </span>
+
+            </div>
+
+            <h4>Implementation Steps</h4>
+
+            <ol>
+                <li>Audit current CloudWatch metrics and logs.</li><li>Remove unused metrics and reduce log retention to 7 days.</li><li>Adjust application logging level to reduce volume.</li><li>Validate cost reduction in the next billing cycle.</li>
+            </ol>
+
+        </div>
+        
+        <div class="recommendation-card">
+
+            <h3>8. Switch to open‑source Prometheus for monitoring</h3>
+
+            <p>Deploy Prometheus and Grafana on EC2 to replace CloudWatch, reducing monitoring costs.</p>
+
+            <div class="recommendation-details">
+
+                <span>
+                    <strong>Service:</strong> Monitoring
+                </span>
+
+                <span>
+                    <strong>Type:</strong> open_source
+                </span>
+
+                <span>
+                    <strong>Monthly Savings:</strong>
+                    ₹1,000.00
+                </span>
+
+                <span>
+                    <strong>Effort:</strong> Medium
+                </span>
+
+                <span>
+                    <strong>Risk:</strong> Medium
+                </span>
+
+                <span>
+                    <strong>Providers:</strong> AWS
+                </span>
+
+            </div>
+
+            <h4>Implementation Steps</h4>
+
+            <ol>
+                <li>Provision EC2 instances for Prometheus and Grafana.</li><li>Configure exporters for Node.js application metrics.</li><li>Set up alerting and dashboards.</li><li>Gradually migrate alerts from CloudWatch to Prometheus.</li>
+            </ol>
+
+        </div>
+        
+        <div class="recommendation-card">
+
+            <h3>9. Optimize VPC data transfer with endpoints</h3>
+
+            <p>Use VPC endpoints for S3 and DynamoDB to reduce data transfer costs.</p>
+
+            <div class="recommendation-details">
+
+                <span>
+                    <strong>Service:</strong> Networking
+                </span>
+
+                <span>
+                    <strong>Type:</strong> networking_optimization
+                </span>
+
+                <span>
+                    <strong>Monthly Savings:</strong>
+                    ₹50.00
+                </span>
+
+                <span>
+                    <strong>Effort:</strong> Low
+                </span>
+
+                <span>
+                    <strong>Risk:</strong> Low
+                </span>
+
+                <span>
+                    <strong>Providers:</strong> AWS
+                </span>
+
+            </div>
+
+            <h4>Implementation Steps</h4>
+
+            <ol>
+                <li>Create interface VPC endpoints for S3 and other services.</li><li>Update application to use endpoint URLs.</li><li>Verify traffic routing and monitor cost changes.</li>
+            </ol>
+
+        </div>
+        
+
+        </div>
+
+        <div class="footer">
+
+            <p>
+                Generated by AI-Powered Cloud Cost Optimizer.
+            </p>
+
+            <p>
+                Billing data is synthetic and intended for
+                demonstration and analysis purposes.
+            </p>
+
+        </div>
+
+    </div>
+
+    </body>
+    </html>
+    

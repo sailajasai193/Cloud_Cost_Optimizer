@@ -1,0 +1,190 @@
+{
+    "project_name": "Food Delivery App",
+    "billing_month": "2026-12",
+    "cloud_provider": "AWS",
+    "monthly_budget_inr": 50000.0,
+    "total_cloud_cost_inr": 41427.4,
+    "remaining_budget_inr": 8572.6,
+    "budget_difference_inr": -8572.6,
+    "budget_utilization_percentage": 82.85,
+    "budget_status": "Within Budget",
+    "highest_cost_service": "Storage",
+    "service_wise_cost": {
+        "Compute": 10728.0,
+        "Database": 2592.0,
+        "Storage": 17825.0,
+        "Networking": 82.4,
+        "Monitoring": 10200.0
+    },
+    "recommendations": [
+        {
+            "title": "Right‑size EC2 instances for Node.js backend",
+            "service": "Compute",
+            "current_cost": 10728.0,
+            "potential_savings": 2000.0,
+            "recommendation_type": "right_sizing",
+            "description": "Analyze instance utilization and switch to smaller instance types or enable autoscaling to match traffic patterns.",
+            "implementation_effort": "Medium",
+            "risk_level": "Medium",
+            "steps": [
+                "Collect CPU/memory metrics for current EC2 instances over 30 days.",
+                "Identify under‑utilized instances and calculate target instance types.",
+                "Update Auto Scaling Group launch configuration to new instance types.",
+                "Test new configuration in staging before rolling out to production."
+            ],
+            "cloud_providers": [
+                "AWS"
+            ]
+        },
+        {
+            "title": "Purchase Reserved Instances for EC2",
+            "service": "Compute",
+            "current_cost": 10728.0,
+            "potential_savings": 1500.0,
+            "recommendation_type": "reserved_capacity",
+            "description": "Commit to 1‑year or 3‑year Reserved Instances for steady‑state compute usage to reduce hourly rates.",
+            "implementation_effort": "Low",
+            "risk_level": "Low",
+            "steps": [
+                "Identify instances with >80% utilization over the past month.",
+                "Select appropriate Reserved Instance types and purchase.",
+                "Monitor usage to ensure coverage and adjust if needed."
+            ],
+            "cloud_providers": [
+                "AWS"
+            ]
+        },
+        {
+            "title": "Reserve PostgreSQL RDS instances",
+            "service": "Database",
+            "current_cost": 2592.0,
+            "potential_savings": 500.0,
+            "recommendation_type": "reserved_capacity",
+            "description": "Switch from on‑demand RDS PostgreSQL to 1‑year Reserved Instances to lower database costs.",
+            "implementation_effort": "Low",
+            "risk_level": "Low",
+            "steps": [
+                "Review current RDS instance class and usage.",
+                "Purchase 1‑year Reserved Instance for the same instance class.",
+                "Verify billing and monitor usage to confirm savings."
+            ],
+            "cloud_providers": [
+                "AWS"
+            ]
+        },
+        {
+            "title": "Migrate PostgreSQL to self‑hosted EC2 with better sizing",
+            "service": "Database",
+            "current_cost": 2592.0,
+            "potential_savings": 300.0,
+            "recommendation_type": "open_source",
+            "description": "Run PostgreSQL on a smaller EC2 instance or use Aurora Serverless to reduce costs while maintaining performance.",
+            "implementation_effort": "Medium",
+            "risk_level": "Medium",
+            "steps": [
+                "Provision a new EC2 instance with a smaller instance type.",
+                "Install and configure PostgreSQL, migrate data from RDS.",
+                "Update application connection strings and test.",
+                "Decommission the old RDS instance after validation."
+            ],
+            "cloud_providers": [
+                "AWS"
+            ]
+        },
+        {
+            "title": "Implement S3 lifecycle policies to move infrequently accessed images to Glacier",
+            "service": "Storage",
+            "current_cost": 17825.0,
+            "potential_savings": 4000.0,
+            "recommendation_type": "storage_optimization",
+            "description": "Configure lifecycle rules to transition older images to cheaper storage classes, reducing monthly storage spend.",
+            "implementation_effort": "Low",
+            "risk_level": "Low",
+            "steps": [
+                "Identify objects older than 30 days in the S3 bucket.",
+                "Create lifecycle rule to transition them to S3 Glacier.",
+                "Verify rule execution and monitor cost changes."
+            ],
+            "cloud_providers": [
+                "AWS"
+            ]
+        },
+        {
+            "title": "Deploy MinIO on EC2 for object storage",
+            "service": "Storage",
+            "current_cost": 17825.0,
+            "potential_savings": 2000.0,
+            "recommendation_type": "open_source",
+            "description": "Run MinIO on a small EC2 instance to store images, leveraging open‑source object storage with lower costs.",
+            "implementation_effort": "Medium",
+            "risk_level": "Medium",
+            "steps": [
+                "Provision a t3.small EC2 instance.",
+                "Install MinIO and configure bucket policies.",
+                "Migrate existing images from S3 to MinIO.",
+                "Update application to use MinIO endpoint.",
+                "Monitor performance and cost."
+            ],
+            "cloud_providers": [
+                "AWS"
+            ]
+        },
+        {
+            "title": "Reduce CloudWatch metrics and logs retention",
+            "service": "Monitoring",
+            "current_cost": 10200.0,
+            "potential_savings": 2000.0,
+            "recommendation_type": "optimization",
+            "description": "Limit the number of custom metrics and shorten log retention periods to lower CloudWatch costs.",
+            "implementation_effort": "Low",
+            "risk_level": "Low",
+            "steps": [
+                "Audit current CloudWatch metrics and logs.",
+                "Remove unused metrics and reduce log retention to 7 days.",
+                "Adjust application logging level to reduce volume.",
+                "Validate cost reduction in the next billing cycle."
+            ],
+            "cloud_providers": [
+                "AWS"
+            ]
+        },
+        {
+            "title": "Switch to open‑source Prometheus for monitoring",
+            "service": "Monitoring",
+            "current_cost": 10200.0,
+            "potential_savings": 1000.0,
+            "recommendation_type": "open_source",
+            "description": "Deploy Prometheus and Grafana on EC2 to replace CloudWatch, reducing monitoring costs.",
+            "implementation_effort": "Medium",
+            "risk_level": "Medium",
+            "steps": [
+                "Provision EC2 instances for Prometheus and Grafana.",
+                "Configure exporters for Node.js application metrics.",
+                "Set up alerting and dashboards.",
+                "Gradually migrate alerts from CloudWatch to Prometheus."
+            ],
+            "cloud_providers": [
+                "AWS"
+            ]
+        },
+        {
+            "title": "Optimize VPC data transfer with endpoints",
+            "service": "Networking",
+            "current_cost": 82.4,
+            "potential_savings": 50.0,
+            "recommendation_type": "networking_optimization",
+            "description": "Use VPC endpoints for S3 and DynamoDB to reduce data transfer costs.",
+            "implementation_effort": "Low",
+            "risk_level": "Low",
+            "steps": [
+                "Create interface VPC endpoints for S3 and other services.",
+                "Update application to use endpoint URLs.",
+                "Verify traffic routing and monitor cost changes."
+            ],
+            "cloud_providers": [
+                "AWS"
+            ]
+        }
+    ],
+    "total_estimated_monthly_savings_inr": 13350.0
+}
