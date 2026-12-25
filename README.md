@@ -27,7 +27,6 @@ An LLM-driven, budget-aware cloud cost optimization system that analyzes project
 | Pydantic | Data validation and structured schemas |
 | JSON | Structured input and output |
 | Pytest | Automated testing |
-| AWS (Simulated) | Cloud billing and service cost modeling |
 
 ## Project Workflow
 
