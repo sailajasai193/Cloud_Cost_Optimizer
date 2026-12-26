@@ -180,10 +180,10 @@ python -m pytest tests/test_pipeline.py -v
 
 ## AI Usage & Academic Integrity
 
-**ChatGPT (OpenAI):** Used as an AI coding assistant to review the project against assignment requirements, assist with documentation, and suggest code improvements and fixes.
-
-- Helped refine LLM prompts and structured output generation.
-- Helped identify potential issues and improve code quality through iterative reviews.
+**ChatGPT (OpenAI):**
+Used as a supporting tool during project development for:
+Clarifying technical concepts and resolving implementation-related doubts.
+Reviewing specific code sections and suggesting possible improvements.
 
 All final implementation and integration decisions were made by the author.
 
